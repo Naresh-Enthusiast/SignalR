@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Chat</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.7/signalr.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        .chat-container {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .messages {
+            border: 1px solid #ccc;
+            padding: 10px;
+            min-height: 200px;
+            margin-bottom: 10px;
+            overflow-y: auto;
+        }
+
+        .users {
+            margin-bottom: 10px;
+        }
+
+        input, button {
+            padding: 5px;
+        }
+
+        input {
+            width: 70%;
+            margin-right: 5px;
+        }
+
+        button {
+            width: 25%;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <h2>Group Chat</h2>
+        <div>
+            <input type="text" id="username" placeholder="Your name">
+            <input type="text" id="room" placeholder="Room name">
+            <button id="joinBtn">Join</button>
+        </div>
+
+        <div class="users">
+            <h4>Connected Users</h4>
+            <ul id="userList"></ul>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <input type="text" id="messageInput" placeholder="Type a message" disabled>
+        <button id="sendBtn" disabled>Send</button>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+</html>
